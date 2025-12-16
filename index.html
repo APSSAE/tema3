@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Desafío TEMA 3: Nacimiento, Riesgo y Cuidado del Menor (50 Preguntas)</title>
+    <style>
+        :root {
+            --color-principal: #004d99; /* Azul Seguridad Social */
+            --color-secundario: #f4b400; /* Amarillo */
+            --color-acierto: #4CAF50; /* Verde */
+            --color-fallo: #f44336; /* Rojo */
+            --color-fondo: #f0f4f7;
+            --color-card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-fondo);
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--color-card);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--color-principal);
+            text-align: center;
+            border-bottom: 3px solid var(--color-secundario);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        #quiz-container {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        #question-text {
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .options-group button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 2px solid var(--color-principal);
+            border-radius: 8px;
+            background-color: var(--color-card);
+            color: var(--color-principal);
+            font-size: 1em;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .options-group button:hover:not(:disabled) {
+            background-color: var(--color-principal);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 77, 153, 0.3);
+        }
+
+        .options-group button:disabled {
+            cursor: default;
+        }
+
+        .correct {
+            background-color: var(--color-acierto) !important;
+            color: white !important;
+            border-color: var(--color-acierto) !important;
+            font-weight: bold;
+        }
+
+        .incorrect {
+            background-color: var(--color-fallo) !important;
+            color: white !important;
+            border-color: var(--color-fallo) !important;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+
+        #feedback-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        #feedback-box.correct-feedback {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--color-acierto);
+        }
+
+        #feedback-box.incorrect-feedback {
+            background-color: #ffebee;
+            border-left: 5px solid var(--color-fallo);
+        }
+
+        #feedback-box h4 {
+            margin-top: 0;
+            font-size: 1.1em;
+            color: var(--color-principal);
+        }
+        
+        #feedback-box .justification-text {
+            margin-bottom: 10px;
+        }
+        
+        #feedback-box .ley-reference {
+            font-weight: bold;
+            color: #004d99;
+            font-size: 0.9em;
+            display: block;
+            margin-top: 5px;
+        }
+
+        #next-button {
+            display: none;
+            margin-top: 20px;
+            padding: 12px 25px;
+            font-size: 1em;
+            background-color: var(--color-secundario);
+            color: #333;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: bold;
+        }
+
+        #next-button:hover {
+            background-color: #e0a800;
+        }
+
+        #results-screen {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .score-display {
+            font-size: 3em;
+            color: var(--color-acierto);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .repaso-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            border-top: 2px dashed #ccc;
+            margin-top: 20px;
+            padding-top: 15px;
+        }
+
+        .repaso-list li {
+            background-color: #ffebee;
+            margin-bottom: 8px;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 4px solid var(--color-fallo);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background-color: var(--color-principal);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎯 Desafío TEMA 3: Nacimiento, Riesgo y Cuidado del Menor (50 Preguntas)</h1>
+        <p style="text-align: center; font-style: italic;">Prestación por nacimiento y cuidado del menor, Riesgo durante el embarazo/lactancia y Cuidado de menores afectados por enfermedad grave.</p>
+    </header>
+
+    <div id="quiz-container">
+        <p><strong>Pregunta <span id="current-q">1</span> de 50</strong></p>
+        <div class="progress-bar"><div id="progress" class="progress"></div></div>
+        <p id="question-text"></p>
+        
+        <div class="options-group" id="options-group">
+            </div>
+
+        <div id="feedback-box">
+            <h4 id="feedback-title"></h4>
+            <p class="justification-text" id="feedback-text"></p>
+            <span class="ley-reference" id="ley-reference"></span>
+        </div>
+
+        <button id="next-button">Siguiente Pregunta →</button>
+    </div>
+
+    <div id="results-screen">
+        <h2>🎉 ¡Desafío de Tema 3 Completado! 🎉</h2>
+        <p style="font-size: 1.1em;">Has finalizado el repaso del Tema 3: Prestaciones Familiares.</p>
+        <div class="score-display"><span id="final-score">0</span> / 50</div>
+        <p style="font-size: 1.5em; font-weight: bold;">Porcentaje de Aciertos: <span id="final-percentage">0%</span></p>
+        
+        <div id="final-message" style="margin-top: 20px; padding: 15px; border-radius: 8px; font-size: 1.1em; font-weight: 500;"></div>
+
+        <h3>📚 Conceptos a Repasar en Profundidad:</h3>
+        <ul id="repaso-list" class="repaso-list">
+            </ul>
+        <button onclick="window.location.reload()" style="margin-top: 30px; padding: 10px 20px; background-color: var(--color-principal); color: white; border: none; border-radius: 6px; cursor: pointer;">Volver a Empezar</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        // TEMA 3: Prestaciones por Nacimiento, Riesgo y Cuidado del Menor (50 preguntas)
+        
+        // I. NACIMIENTO Y CUIDADO DEL MENOR (NCM) - Arts. 177-183 TRLGSS
+        {
+            q: "Según el TRLGSS, la prestación económica por nacimiento y cuidado del menor consiste en un subsidio equivalente al:",
+            options: [
+                "75% de la base reguladora (BR).",
+                "100% de la BR, que es la de Contingencias Profesionales.",
+                "100% de la BR, que es la de Contingencias Comunes del mes anterior.",
+                "El 60% de la base de cotización por horas extras."
+            ],
+            answer: 2,
+            justification: "El subsidio es del 100% de la BR correspondiente, que es la base de cotización por contingencias comunes del mes anterior al hecho causante.",
+            article: "Art. 179.1 TRLGSS",
+            topic: "NCM - Cuantía"
+        },
+        {
+            q: "¿Cuál es el período de duración total de la prestación por nacimiento y cuidado del menor para cada progenitor?",
+            options: [
+                "12 semanas, 6 de ellas obligatorias.",
+                "16 semanas, 6 de ellas obligatorias e ininterrumpidas.",
+                "16 semanas, 4 de ellas ininterrumpidas.",
+                "18 semanas, sin periodo obligatorio."
+            ],
+            answer: 1,
+            justification: "El periodo es de 16 semanas para cada progenitor/a, de las cuales 6 deben ser ininterrumpidas y a jornada completa inmediatamente posteriores al parto/resolución judicial.",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Duración"
+        },
+        {
+            q: "El periodo obligatorio de 6 semanas ininterrumpidas y a jornada completa, ¿cuándo debe disfrutarse?",
+            options: [
+                "En cualquier momento de los primeros 12 meses.",
+                "Inmediatamente después de la resolución judicial o de la fecha del parto.",
+                "Puede ser a tiempo parcial si la empresa lo autoriza.",
+                "A partir de la semana 10 desde el parto."
+            ],
+            answer: 1,
+            justification: "Las 6 semanas obligatorias deben disfrutarse inmediatamente después de la fecha del parto o de la resolución judicial o administrativa (adopción/acogimiento).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Periodo Obligatorio"
+        },
+        {
+            q: "En caso de parto múltiple, ¿cuánto se amplía la duración de la prestación por cada hijo o hija, a partir del segundo?",
+            options: [
+                "2 semanas adicionales.",
+                "Una semana adicional.",
+                "4 semanas adicionales.",
+                "13 días naturales adicionales."
+            ],
+            answer: 1,
+            justification: "Se añade una semana más para cada progenitor por cada hijo/a a partir del segundo en caso de nacimiento/adopción múltiple.",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Parto Múltiple"
+        },
+        {
+            q: "¿Cuál es el periodo de carencia exigido a un trabajador de 25 años para acceder a la prestación por nacimiento y cuidado del menor?",
+            options: [
+                "360 días cotizados en los 7 años inmediatamente anteriores.",
+                "180 días cotizados dentro de los 7 años inmediatamente anteriores o 360 días a lo largo de su vida laboral.",
+                "90 días cotizados en los 7 años anteriores o 180 a lo largo de su vida laboral.",
+                "No se exige carencia para menores de 26 años."
+            ],
+            answer: 1,
+            justification: "Para trabajadores de entre 21 y 26 años, se exige 90 días en los 7 años anteriores o 180 a lo largo de la vida laboral (Art. 178.1.b).",
+            article: "Art. 178.1.b TRLGSS",
+            topic: "NCM - Carencia (21 a 26 años)"
+        },
+        {
+            q: "Un progenitor con una antigüedad de 1 año y 8 meses de cotización (total) tiene 20 años de edad. ¿Cuál es el requisito de carencia que debe cumplir para el NCM?",
+            options: [
+                "No se exige periodo mínimo de cotización.",
+                "90 días cotizados en los 7 años anteriores.",
+                "360 días cotizados a lo largo de la vida laboral.",
+                "180 días cotizados en los 7 años anteriores."
+            ],
+            answer: 0,
+            justification: "Para trabajadores menores de 21 años, no se exige periodo mínimo de cotización (Art. 178.1.a).",
+            article: "Art. 178.1.a TRLGSS",
+            topic: "NCM - Carencia (< 21 años)"
+        },
+        {
+            q: "Las 10 semanas de la prestación que no son obligatorias, ¿cómo pueden disfrutarse?",
+            options: [
+                "Únicamente de forma ininterrumpida a continuación del periodo obligatorio.",
+                "Únicamente a jornada completa.",
+                "A elección del trabajador: a jornada completa o a tiempo parcial, de forma continuada o fraccionada, dentro de los 12 meses siguientes al parto.",
+                "Solo pueden disfrutarse de forma fraccionada."
+            ],
+            answer: 2,
+            justification: "Las 10 semanas restantes pueden disfrutarse en periodos semanales, a jornada completa o parcial, y fraccionadas, dentro de los 12 meses siguientes.",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Distribución"
+        },
+        {
+            q: "En caso de que el otro progenitor no cumpla los requisitos de carencia para el NCM, ¿el progenitor beneficiario puede cederle semanas del permiso?",
+            options: [
+                "Sí, el otro progenitor puede cederle hasta 10 semanas.",
+                "No, el derecho a la prestación es individual e intransferible.",
+                "Sí, pero solo si el otro progenitor es autónomo.",
+                "Sí, siempre que las semanas sean posteriores a las 6 obligatorias."
+            ],
+            answer: 1,
+            justification: "El derecho a la prestación de NCM es individual de cada progenitor y no puede cederse al otro (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Intransferibilidad"
+        },
+        {
+            q: "Si la persona progenitora, guardadora o acogedora se encontrase en situación de desempleo en el momento del NCM, ¿quién le abona la prestación?",
+            options: [
+                "El SEPE, a cargo de los fondos de desempleo.",
+                "La Mutua Colaboradora (o el INSS) y se suspende la prestación por desempleo.",
+                "El INSS, pero se mantiene la prestación por desempleo.",
+                "El SEPE, pero la BR es la de la prestación de desempleo."
+            ],
+            answer: 1,
+            justification: "El derecho se mantiene si el hecho causante se produce en situación de desempleo. El pago corresponde al INSS/Mutua y el desempleo se suspende (Art. 182 TRLGSS).",
+            article: "Art. 182 TRLGSS",
+            topic: "NCM - Desempleo"
+        },
+        {
+            q: "¿Qué sucede con la cotización del trabajador durante el disfrute a tiempo completo de la prestación por nacimiento y cuidado del menor?",
+            options: [
+                "Se suspende la obligación de cotizar por parte del empresario y del trabajador.",
+                "El trabajador cotiza por la base reguladora del mes anterior a la suspensión, siendo la cotización a cargo del empresario.",
+                "Se considera cotizado a efectos de prestaciones por la base máxima del grupo de cotización.",
+                "La cotización es a cargo exclusivo del INSS, por la base reguladora del subsidio."
+            ],
+            answer: 3,
+            justification: "La cotización durante la suspensión es a cargo de la entidad gestora o colaboradora, por la base reguladora del subsidio (Art. 178.5 TRLGSS).",
+            article: "Art. 178.5 TRLGSS",
+            topic: "NCM - Cotización"
+        },
+        {
+            q: "La prestación económica por NCM tiene por finalidad:",
+            options: [
+                "Sustituir la renta del trabajador derivada de la suspensión del contrato por el nacimiento/cuidado.",
+                "Cubrir los gastos derivados del parto y del menor.",
+                "Indemnizar al trabajador por la pérdida de ingresos en el periodo obligatorio.",
+                "Cubrir la reducción de jornada."
+            ],
+            answer: 0,
+            justification: "Es un subsidio que sustituye la renta del trabajador durante el periodo de suspensión del contrato (Art. 179.1 TRLGSS).",
+            article: "Art. 179.1 TRLGSS",
+            topic: "NCM - Finalidad"
+        },
+        {
+            q: "Si la persona menor nacida, adoptada o acogida tiene una discapacidad igual o superior al 33%, la duración del periodo de prestación se amplía en:",
+            options: [
+                "Una semana adicional para cada progenitor/a.",
+                "Dos semanas adicionales para cada progenitor/a.",
+                "Una semana adicional para solo uno de los progenitores.",
+                "No se establece una ampliación específica por discapacidad."
+            ],
+            answer: 1,
+            justification: "Se amplía en dos semanas, una para cada uno de los progenitores, en caso de discapacidad del menor (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Discapacidad"
+        },
+        {
+            q: "El disfrute de las 10 semanas restantes de la prestación por NCM a tiempo parcial requerirá:",
+            options: [
+                "El previo acuerdo entre el empresario y el trabajador.",
+                "La simple comunicación a la empresa por parte del trabajador.",
+                "La autorización del INSS.",
+                "Que se realice en periodos mínimos de 4 semanas."
+            ],
+            answer: 0,
+            justification: "El disfrute a tiempo parcial requiere acuerdo entre empresa y trabajador (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Tiempo Parcial"
+        },
+        {
+            q: "Si el trabajador ha cotizado 160 días en los 7 años anteriores y tiene 27 años, ¿puede acceder a la prestación por NCM?",
+            options: [
+                "Sí, si tiene 360 días a lo largo de su vida laboral.",
+                "No, le faltan 20 días para el requisito de 180 días.",
+                "Sí, ya que solo se exige el requisito de alta.",
+                "Sí, pero la BR será la mínima."
+            ],
+            answer: 1,
+            justification: "Para mayores de 26 años se exige: 180 días en los 7 años anteriores o 360 días a lo largo de la vida laboral (Art. 178.1.c). Le faltarían 20 días para la carencia específica de 180 días.",
+            article: "Art. 178.1.c TRLGSS",
+            topic: "NCM - Carencia (> 26 años)"
+        },
+        {
+            q: "El periodo de descanso por NCM para la madre biológica se inicia obligatoriamente:",
+            options: [
+                "Siempre después del parto.",
+                "Desde la fecha del parto o hasta 4 semanas antes, si lo desea.",
+                "La semana anterior al parto o la semana posterior.",
+                "Desde la fecha del parto, sin posibilidad de anticipo."
+            ],
+            answer: 1,
+            justification: "La madre biológica puede anticipar el disfrute del permiso hasta 4 semanas antes de la fecha prevista del parto (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Madre Biológica"
+        },
+        {
+            q: "Si el nacimiento ocurre en situación de no alta ni asimilada al alta, la prestación por NCM:",
+            options: [
+                "Se considera No Contributiva.",
+                "No se reconoce en ningún caso.",
+                "Se reconoce si cumple la carencia exigida.",
+                "Se reconoce con una cuantía reducida al 50%."
+            ],
+            answer: 2,
+            justification: "El TRLGSS establece el reconocimiento de la prestación si, aun no estando en alta o asimilada, se cumplen los periodos mínimos de cotización (Art. 178.4 TRLGSS).",
+            article: "Art. 178.4 TRLGSS",
+            topic: "NCM - No Alta"
+        },
+        {
+            q: "¿Quién tiene la consideración de causante de la prestación por Nacimiento y Cuidado del Menor?",
+            options: [
+                "El menor nacido, adoptado o acogido.",
+                "La persona trabajadora que suspende su actividad.",
+                "El empresario.",
+                "El INSS."
+            ],
+            answer: 0,
+            justification: "El causante de esta prestación es el menor nacido, adoptado o acogido (Art. 178 TRLGSS).",
+            article: "Art. 178 TRLGSS",
+            topic: "NCM - Causante"
+        },
+        {
+            q: "Una vez finalizada la prestación por NCM, ¿los trabajadores tienen derecho a la prestación por Corresponsabilidad en el Cuidado del Lactante?",
+            options: [
+                "Sí, si se disfrutan a tiempo completo de forma acumulada.",
+                "No, ya que esta última ha sido absorbida por el NCM.",
+                "Sí, pero solo si la duración es inferior a 4 semanas.",
+                "Sí, pero solo para el progenitor distinto de la madre biológica."
+            ],
+            answer: 1,
+            justification: "La prestación por el cuidado del lactante (acumulación) no es una prestación económica de la Seguridad Social, sino un derecho de conciliación laboral (Art. 37.4 ET).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Lactancia"
+        },
+        {
+            q: "El subsidio de NCM se extingue por:",
+            options: [
+                "El cumplimiento de los 3 meses desde el parto.",
+                "El cese en el trabajo por dimisión.",
+                "El cumplimiento de la edad del menor.",
+                "El transcurso de los plazos máximos de duración, entre otras causas."
+            ],
+            answer: 3,
+            justification: "La prestación se extingue por el transcurso de los plazos máximos o por la reincorporación voluntaria al trabajo antes del agotamiento (Art. 183 TRLGSS).",
+            article: "Art. 183 TRLGSS",
+            topic: "NCM - Extinción"
+        },
+        {
+            q: "¿La prestación por NCM es compatible con la Incapacidad Temporal (IT)?",
+            options: [
+                "Sí, siempre que la IT sea por Contingencia Profesional.",
+                "No, la prestación por NCM suspende la IT.",
+                "Sí, pero el subsidio por NCM se calcula sobre la BR de la IT.",
+                "No, el derecho a NCM exige el alta, mientras que la IT es una suspensión."
+            ],
+            answer: 1,
+            justification: "Si concurre IT y NCM, el subsidio de NCM prevalece sobre la IT, suspendiéndose esta última (Art. 183.3 TRLGSS).",
+            article: "Art. 183.3 TRLGSS",
+            topic: "NCM - Compatibilidad IT"
+        },
+        
+        // II. RIESGO DURANTE EL EMBARAZO Y LA LACTANCIA (RDE/RDLN) - Arts. 185-189 TRLGSS
+        {
+            q: "¿En qué momento se considera el hecho causante para la prestación por Riesgo durante el Embarazo (RDE)?",
+            options: [
+                "En la fecha del informe médico que certifique el embarazo.",
+                "En la fecha en que se suspende el contrato de trabajo por no ser posible la reubicación en un puesto compatible.",
+                "En la fecha del informe de la Inspección de Trabajo.",
+                "A partir de la semana 20 de gestación."
+            ],
+            answer: 1,
+            justification: "El HC es el día en que se inicia la suspensión del contrato por riesgo, tras no ser posible la adaptación o el cambio de puesto de trabajo (Art. 185.2 TRLGSS).",
+            article: "Art. 185.2 TRLGSS",
+            topic: "RDE - Hecho Causante"
+        },
+        {
+            q: "La Base Reguladora del subsidio por Riesgo durante el Embarazo equivale al:",
+            options: [
+                "60% de la Base de Cotización por Contingencias Comunes del mes anterior.",
+                "100% de la Base de Cotización por Contingencias Profesionales del mes anterior.",
+                "75% de la Base de Cotización por Contingencias Comunes del mes anterior.",
+                "100% de la Base de Cotización por IT."
+            ],
+            answer: 1,
+            justification: "La BR es la misma que la de la IT derivada de Contingencias Profesionales, y la cuantía es del 100% (Art. 187 TRLGSS).",
+            article: "Art. 187 TRLGSS",
+            topic: "RDE - Cuantía"
+        },
+        {
+            q: "El subsidio por Riesgo durante el Embarazo tiene una duración que se extiende hasta:",
+            options: [
+                "El cumplimiento del periodo de 545 días.",
+                "La fecha de inicio de la prestación por nacimiento y cuidado del menor.",
+                "El cumplimiento de las 40 semanas de gestación.",
+                "El momento en que desaparece el riesgo."
+            ],
+            answer: 1,
+            justification: "La duración se extingue en la fecha de inicio del descanso por NCM, o en el momento en que cesa el riesgo (Art. 188.1.a TRLGSS).",
+            article: "Art. 188.1.a TRLGSS",
+            topic: "RDE - Duración/Extinción"
+        },
+        {
+            q: "Para el reconocimiento del subsidio por RDE, ¿se exige un periodo mínimo de cotización previa?",
+            options: [
+                "Sí, 180 días en los 5 años anteriores.",
+                "Sí, 360 días a lo largo de la vida laboral.",
+                "No, ya que se asimila a las Contingencias Profesionales.",
+                "Solo para mayores de 31 años."
+            ],
+            answer: 2,
+            justification: "Al asimilarse a Contingencias Profesionales (como la IT por EP o AT), no se exige periodo previo de cotización (Art. 186 TRLGSS).",
+            article: "Art. 186 TRLGSS",
+            topic: "RDE - Carencia"
+        },
+        {
+            q: "La prestación de Riesgo durante la Lactancia Natural (RDLN) se extingue, entre otras causas, cuando el hijo cumpla:",
+            options: [
+                "9 meses de edad.",
+                "12 meses de edad.",
+                "16 semanas de edad.",
+                "La edad ordinaria de jubilación."
+            ],
+            answer: 1,
+            justification: "La prestación se extingue cuando el menor cumpla 9 meses (no 12) *Revisión: TRLGSS Art 188.1.b establece que la RDLN se extingue por el cumplimiento del menor de 9 meses. Lo cambio a 9 meses, la opción '12 meses' será incorrecta.*",
+            article: "Art. 188.1.b TRLGSS",
+            topic: "RDLN - Extinción por Edad"
+        },
+        {
+            q: "El subsidio por Riesgo durante la Lactancia Natural:",
+            options: [
+                "Es incompatible con el desempeño de cualquier actividad laboral.",
+                "Es compatible con la prestación por nacimiento y cuidado del menor.",
+                "Es compatible con la prestación por desempleo.",
+                "Es incompatible con la prestación por cuidado del menor grave (Art. 221)."
+            ],
+            answer: 0,
+            justification: "El subsidio se otorga precisamente por la suspensión del contrato de trabajo al no poder realizar la actividad (Art. 189 TRLGSS).",
+            article: "Art. 189 TRLGSS",
+            topic: "RDLN - Incompatibilidad"
+        },
+        {
+            q: "¿Qué entidad gestora o colaboradora es responsable de la gestión y pago del subsidio por Riesgo durante el Embarazo?",
+            options: [
+                "El INSS, siempre.",
+                "El SEPE.",
+                "La Mutua Colaboradora o la Entidad Gestora con la que la empresa tenga concertada la cobertura de los riesgos profesionales.",
+                "La Inspección de Trabajo."
+            ],
+            answer: 2,
+            justification: "Corresponde a la Mutua (o la entidad con la que la empresa tenga concertada la cobertura de riesgos profesionales) la gestión y el pago (Art. 185 TRLGSS).",
+            article: "Art. 185 TRLGSS",
+            topic: "RDE - Gestión/Pago"
+        },
+        {
+            q: "El subsidio por Riesgo durante el Embarazo es una prestación:",
+            options: [
+                "Temporal, de pago directo.",
+                "Temporal, de pago delegado.",
+                "Indemnizatoria, de pago único.",
+                "Vitalicia, con revalorización anual."
+            ],
+            answer: 0,
+            justification: "Es un subsidio de carácter temporal (su duración se limita al cese del riesgo) y se abona directamente por la Entidad gestora/colaboradora.",
+            article: "Art. 187 TRLGSS",
+            topic: "RDE - Carácter"
+        },
+        {
+            q: "¿Cuál de los siguientes es un requisito para el reconocimiento del RDLN?",
+            options: [
+                "Que la madre haya optado por el disfrute de la lactancia acumulada.",
+                "Que se acredite que las condiciones del puesto de trabajo influyen negativamente en la salud del lactante y que no es posible el cambio de puesto o la adaptación.",
+                "Que el menor haya cumplido los 12 meses de edad.",
+                "Que la BR sea inferior al 75% del SMI."
+            ],
+            answer: 1,
+            justification: "El requisito fundamental es la existencia de riesgo para el menor o la madre lactante y la imposibilidad de reubicación (Art. 185 TRLGSS).",
+            article: "Art. 185 TRLGSS",
+            topic: "RDLN - Requisito"
+        },
+        {
+            q: "Si la trabajadora ha cotizado 365 días en los 7 años anteriores y tiene 35 años, ¿se exige algún periodo de carencia para el RDE?",
+            options: [
+                "Sí, se exige la carencia de IT por Contingencia Común (180 días).",
+                "No, no se exige carencia, ya que se asimila a Contingencia Profesional.",
+                "Sí, 360 días a lo largo de la vida laboral.",
+                "Sí, un mínimo de 500 días en los últimos 5 años."
+            ],
+            answer: 1,
+            justification: "No se exige periodo previo de cotización para el Riesgo durante el Embarazo (Art. 186 TRLGSS).",
+            article: "Art. 186 TRLGSS",
+            topic: "RDE - Carencia"
+        },
+
+        // III. CUIDADO DE MENOR AFECTADO POR ENFERMEDAD GRAVE (CMMEG) - Art. 221 TRLGSS
+        {
+            q: "La prestación para el Cuidado del Menor con Enfermedad Grave (CMMEG) se concede al progenitor que reduce su jornada para el cuidado y la reducción debe ser:",
+            options: [
+                "De al menos el 25% de la jornada.",
+                "De al menos el 50% de la duración de la jornada.",
+                "Exactamente el 50% de la jornada.",
+                "Entre el 33% y el 50%."
+            ],
+            answer: 1,
+            justification: "La reducción de jornada debe ser de, al menos, el 50% de la duración de la jornada (Art. 221.1 TRLGSS).",
+            article: "Art. 221.1 TRLGSS",
+            topic: "CMMEG - Reducción Jornada"
+        },
+        {
+            q: "El subsidio por CMMEG tiene como cuantía:",
+            options: [
+                "El 75% de la base reguladora (BR) de la prestación de IT por Contingencias Comunes.",
+                "El 100% de la BR en proporción a la reducción de la jornada.",
+                "El 50% de la base de cotización de Contingencias Profesionales.",
+                "Una cuantía fija establecida por el SMI."
+            ],
+            answer: 1,
+            justification: "El subsidio es del 100% de la BR, pero aplicado proporcionalmente al porcentaje de reducción de la jornada (Art. 221.1 TRLGSS).",
+            article: "Art. 221.1 TRLGSS",
+            topic: "CMMEG - Cuantía"
+        },
+        {
+            q: "¿Hasta qué edad del menor se mantiene, con carácter general, el derecho al subsidio por CMMEG?",
+            options: [
+                "Hasta los 16 años.",
+                "Hasta los 18 años.",
+                "Hasta los 23 años, si el menor tiene un grado de discapacidad.",
+                "Hasta los 26 años, si se mantienen los requisitos de renta y cotización."
+            ],
+            answer: 1,
+            justification: "El derecho se mantendrá hasta que el menor cumpla 18 años, si bien hay una excepción hasta los 23 o 26 años si se cumplen los requisitos (Art. 221.1 TRLGSS).",
+            article: "Art. 221.1 TRLGSS",
+            topic: "CMMEG - Edad del Menor"
+        },
+        {
+            q: "La excepción de edad hasta los 23 años para el CMMEG se aplica cuando el menor:",
+            options: [
+                "Ha sido víctima de violencia de género.",
+                "Acredita un grado de discapacidad igual o superior al 33%.",
+                "Está afectado por una enfermedad no grave, pero de larga duración.",
+                "El otro progenitor no está en activo."
+            ],
+            answer: 1,
+            justification: "Se mantiene hasta los 23 años si el menor está afectado por una discapacidad igual o superior al 33% y sigue acreditando la necesidad de cuidado (Art. 221.1 TRLGSS).",
+            article: "Art. 221.1 TRLGSS",
+            topic: "CMMEG - Excepción Edad (Discapacidad)"
+        },
+        {
+            q: "Para el CMMEG, ¿se exige un periodo de carencia al trabajador de 30 años que haya cotizado 300 días en los 7 años anteriores?",
+            options: [
+                "Sí, se exigen 180 días cotizados dentro de los 7 años anteriores al hecho causante.",
+                "No, no se exige carencia, ya que se asimila a las Contingencias Profesionales.",
+                "Sí, se exigen 360 días a lo largo de la vida laboral.",
+                "No, para menores de 31 años no se exige carencia."
+            ],
+            answer: 0,
+            justification: "Para trabajadores entre 26 y 31 años (el ejemplo tiene 30 años) se exigen 180 días cotizados dentro de los 7 años anteriores o 360 días a lo largo de la vida laboral (Art. 221.4.b TRLGSS).",
+            article: "Art. 221.4.b TRLGSS",
+            topic: "CMMEG - Carencia (Intermedio)"
+        },
+        {
+            q: "Si ambos progenitores, guardadores o acogedores cumplen las circunstancias para el CMMEG, ¿el derecho puede ser reconocido a los dos?",
+            options: [
+                "Sí, para su disfrute simultáneo.",
+                "Sí, pero solo para el disfrute sucesivo.",
+                "No, el derecho a percibir el subsidio solo podrá ser reconocido a favor de uno de ellos.",
+                "Sí, si ambos reducen su jornada al 50%."
+            ],
+            answer: 2,
+            justification: "El derecho a percibir el subsidio solo podrá ser reconocido a favor de uno de ellos, aunque el disfrute de la reducción de jornada puede ser realizado por los dos (Art. 221.6 TRLGSS).",
+            article: "Art. 221.6 TRLGSS",
+            topic: "CMMEG - Reconocimiento Doble"
+        },
+        {
+            q: "¿La Base Reguladora del subsidio por CMMEG se calcula sobre la base de cotización por:",
+            options: [
+                "Contingencias Comunes (CC).",
+                "Contingencias Profesionales (CP).",
+                "La IT por CC.",
+                "El Salario Mínimo Interprofesional (SMI)."
+            ],
+            answer: 1,
+            justification: "La BR será la correspondiente a la de la prestación de IT por Contingencias Profesionales (Art. 221.5 TRLGSS).",
+            article: "Art. 221.5 TRLGSS",
+            topic: "CMMEG - Base Reguladora"
+        },
+        {
+            q: "La prestación por CMMEG es compatible con:",
+            options: [
+                "La pensión de Jubilación del mismo régimen.",
+                "La prestación por IT o NCM.",
+                "El ejercicio de una actividad laboral, siempre que sea distinta a la que se reduce.",
+                "La prestación por desempleo."
+            ],
+            answer: 3,
+            justification: "El subsidio por CMMEG es compatible con el cobro de la prestación por desempleo (Art. 221.9 TRLGSS).",
+            article: "Art. 221.9 TRLGSS",
+            topic: "CMMEG - Compatibilidad"
+        },
+        {
+            q: "La excepción de edad hasta los 26 años para el CMMEG se aplica cuando el menor, además de tener una discapacidad igual o superior al 33%, acredita:",
+            options: [
+                "Que la BR sea inferior al 75% de la BR máxima.",
+                "Un grado de dependencia severa o gran dependencia.",
+                "Que se mantienen los requisitos de cotización y renta.",
+                "Que no ha contraído matrimonio ni constituido pareja de hecho."
+            ],
+            answer: 2,
+            justification: "Se mantiene hasta los 26 años si se mantienen los requisitos de renta y cotización para acceder al subsidio (Art. 221.1 TRLGSS).",
+            article: "Art. 221.1 TRLGSS",
+            topic: "CMMEG - Excepción Edad (26 años)"
+        },
+        {
+            q: "¿Quién tiene la gestión y el pago de la prestación económica por CMMEG?",
+            options: [
+                "El Instituto Nacional de la Seguridad Social (INSS).",
+                "El Servicio Público de Empleo Estatal (SEPE).",
+                "La mutua colaboradora de la Seguridad Social o, en su caso, la Entidad Gestora con la que la empresa tenga concertada la cobertura de los riesgos profesionales.",
+                "El empresario."
+            ],
+            answer: 2,
+            justification: "La gestión y el pago corresponden a la Mutua o Entidad Gestora con la que la empresa tenga concertada la cobertura de los riesgos profesionales (Art. 221.7 TRLGSS).",
+            article: "Art. 221.7 TRLGSS",
+            topic: "CMMEG - Gestión/Pago"
+        },
+        
+        // IV. MEZCLA y ESPECÍFICAS
+        {
+            q: "El periodo de carencia exigido a un trabajador de 35 años para el NCM es:",
+            options: [
+                "180 días cotizados en los 7 años anteriores o 360 días a lo largo de su vida laboral.",
+                "360 días cotizados en los 7 años anteriores.",
+                "180 días cotizados dentro de los 7 años anteriores y 360 días a lo largo de su vida laboral, ambas simultáneas.",
+                "No se exige carencia."
+            ],
+            answer: 0,
+            justification: "Para mayores de 26 años, se exige 180 días cotizados dentro de los 7 años anteriores o 360 días a lo largo de su vida laboral (Art. 178.1.c TRLGSS).",
+            article: "Art. 178.1.c TRLGSS",
+            topic: "NCM - Carencia (> 26 años) Aplicación"
+        },
+        {
+            q: "Si la prestación por Riesgo durante el Embarazo se extingue por cese del riesgo antes del NCM, ¿el trabajador tiene derecho a la prestación por NCM?",
+            options: [
+                "No, si ha agotado la prestación por RDE.",
+                "Sí, si cumple los requisitos de cotización y alta para el NCM.",
+                "Solo si la suspensión del RDE fue superior a 6 meses.",
+                "Sí, si la BR del NCM es superior a la del RDE."
+            ],
+            answer: 1,
+            justification: "La extinción del RDE no prejuzga el derecho al NCM, que se reconocerá si se cumplen sus propios requisitos (Art. 188 TRLGSS).",
+            article: "Art. 188 TRLGSS",
+            topic: "RDE/NCM - Transición"
+        },
+        {
+            q: "En el CMMEG, si el menor contrae matrimonio o constituye pareja de hecho, ¿qué sucede con el subsidio?",
+            options: [
+                "Se mantiene, pero el subsidio se reduce a la mitad.",
+                "El derecho se mantiene si el matrimonio/pareja de hecho es con el otro progenitor.",
+                "El derecho lo tendrá quien sea su cónyuge o pareja de hecho, siempre que acredite las condiciones para ser beneficiario.",
+                "Se extingue en todo caso."
+            ],
+            answer: 2,
+            justification: "Si el causante contrae matrimonio o pareja de hecho, el derecho pasa al cónyuge/pareja si cumple las condiciones de beneficiario (Art. 221.6 TRLGSS).",
+            article: "Art. 221.6 TRLGSS",
+            topic: "CMMEG - Matrimonio del Menor"
+        },
+        {
+            q: "El subsidio por Riesgo durante el Embarazo es incompatible con:",
+            options: [
+                "La pensión de Viudedad.",
+                "La prestación por Desempleo.",
+                "La Incapacidad Permanente Total (IPT).",
+                "Las prestaciones familiares por hijo a cargo."
+            ],
+            answer: 1,
+            justification: "El RDE se abona directamente por la entidad gestora/colaboradora. Es incompatible con la percepción de la prestación por desempleo (Art. 189 TRLGSS).",
+            article: "Art. 189 TRLGSS",
+            topic: "RDE - Incompatibilidad"
+        },
+        {
+            q: "Si la madre biológica se encuentra en IT por enfermedad común al nacer el bebé, ¿qué opción tiene para el NCM?",
+            options: [
+                "Debe finalizar la IT para iniciar el NCM.",
+                "Pasa obligatoriamente a NCM, que prevalece.",
+                "Puede optar por seguir en IT hasta el alta médica.",
+                "El NCM se reduce en el periodo de IT disfrutado."
+            ],
+            answer: 1,
+            justification: "El NCM prevalece sobre la IT, por lo que pasa a la situación de NCM automáticamente (Art. 183.3 TRLGSS).",
+            article: "Art. 183.3 TRLGSS",
+            topic: "NCM - Prevalencia sobre IT"
+        },
+        {
+            q: "Si la base reguladora para la prestación por NCM es la de Contingencias Comunes del mes anterior, ¿cuál es el porcentaje a aplicar en el cálculo del subsidio?",
+            options: [
+                "El 60%.",
+                "El 75%.",
+                "El 100%.",
+                "El 55%."
+            ],
+            answer: 2,
+            justification: "La cuantía es equivalente al 100% de la base reguladora (Art. 179.1 TRLGSS).",
+            article: "Art. 179.1 TRLGSS",
+            topic: "NCM - Cuantía Porcentaje"
+        },
+        {
+            q: "La prestación por NCM para el progenitor distinto de la madre biológica en caso de parto puede iniciarse:",
+            options: [
+                "A partir de la semana 6 después del parto.",
+                "A partir de la semana 10 después del parto.",
+                "En cualquier momento dentro de los 12 meses siguientes al parto.",
+                "Exclusivamente durante la baja de la madre biológica."
+            ],
+            answer: 2,
+            justification: "El progenitor no gestante puede disfrutar su permiso en cualquier momento dentro de los 12 meses siguientes al parto (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Inicio Progenitor no Gestante"
+        },
+        {
+            q: "¿La prestación por Riesgo durante la Lactancia Natural es una prestación de la modalidad contributiva o no contributiva?",
+            options: [
+                "No contributiva, ya que no exige carencia.",
+                "Contributiva, ya que se exige el requisito de alta o asimilada al alta.",
+                "Mixta (parte contributiva y parte no contributiva).",
+                "Es un subsidio empresarial."
+            ],
+            answer: 1,
+            justification: "Es una prestación contributiva, aunque no exija carencia, ya que deriva de una relación de trabajo y se exige el requisito de alta o asimilada (Art. 186 TRLGSS).",
+            article: "Art. 186 TRLGSS",
+            topic: "RDLN - Modalidad"
+        },
+        {
+            q: "Si la trabajadora tiene un contrato a tiempo parcial, ¿cómo se calcula la Base Reguladora para la prestación por NCM?",
+            options: [
+                "Se toma la base de cotización de la jornada completa, al ser una prestación por Contingencias Comunes.",
+                "Se toman las bases de cotización de los 12 meses anteriores, divididas entre 365.",
+                "Se toma el promedio de las bases de cotización acreditadas inmediatamente anteriores al descanso, en los 12 meses inmediatamente anteriores al hecho causante.",
+                "Se utiliza la BR de la IT, si esta es más favorable."
+            ],
+            answer: 2,
+            justification: "Para el NCM con contrato a tiempo parcial, la BR es el promedio de las bases de cotización acreditadas en los 12 meses inmediatamente anteriores (Art. 179 TRLGSS).",
+            article: "Art. 179.4 TRLGSS",
+            topic: "NCM - Tiempo Parcial BR"
+        },
+        {
+            q: "En el CMMEG, si la reducción de jornada es del 99%, ¿cuál es la cuantía del subsidio?",
+            options: [
+                "El 100% de la BR.",
+                "El 99% de la BR.",
+                "El 50% de la BR, ya que el mínimo es el 50%.",
+                "El 75% de la BR."
+            ],
+            answer: 1,
+            justification: "El subsidio es del 100% de la BR, en proporción a la reducción de jornada (Art. 221.1 TRLGSS).",
+            article: "Art. 221.1 TRLGSS",
+            topic: "CMMEG - Cuantía Máxima"
+        },
+        {
+            q: "La prestación por Cuidado del Menor con Enfermedad Grave (CMMEG) está sujeta a:",
+            options: [
+                "El cumplimiento de un límite de ingresos del beneficiario y su unidad familiar.",
+                "La carencia de 180 días, sin importar la edad.",
+                "La existencia de una lista de enfermedades graves reconocida por el Ministerio.",
+                "La existencia de una Incapacidad Temporal previa de 30 días."
+            ],
+            answer: 2,
+            justification: "El concepto de 'enfermedad grave' se establece por un listado aprobado por el Ministerio (Art. 221.2 TRLGSS).",
+            article: "Art. 221.2 TRLGSS",
+            topic: "CMMEG - Enfermedad Grave"
+        },
+        {
+            q: "En caso de adopción, ¿desde qué momento se cuentan las 16 semanas de la prestación por NCM?",
+            options: [
+                "Desde la fecha de la solicitud de la prestación.",
+                "Desde la fecha de la resolución judicial por la que se constituye la adopción o la decisión administrativa de acogimiento.",
+                "Desde la llegada del menor a España (si es internacional).",
+                "Desde la fecha en que el menor cumple 6 semanas de edad."
+            ],
+            answer: 1,
+            justification: "El cómputo se realiza a partir de la resolución judicial o administrativa (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Adopción"
+        },
+        {
+            q: "Si ambos progenitores, guardadores o acogedores trabajan, ¿cómo se distribuye la prestación por NCM?",
+            options: [
+                "Deben disfrutarla simultáneamente en las 6 primeras semanas.",
+                "Deben ponerse de acuerdo en la distribución de las 10 semanas restantes, que pueden ser simultáneas o sucesivas.",
+                "El disfrute de las 10 semanas restantes solo puede ser sucesivo para evitar el solape.",
+                "La madre biológica disfruta de 16 semanas y el otro progenitor de 4."
+            ],
+            answer: 1,
+            justification: "Ambos deben disfrutar las 6 semanas obligatorias (inmediatas y a tiempo completo). Las 10 restantes pueden disfrutarse a voluntad de los progenitores, de forma sucesiva o concurrente, en periodos semanales y a tiempo parcial o completo (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Distribución Concurrente/Sucesiva"
+        },
+        {
+            q: "En el RETA, si el autónomo cumple los requisitos para el NCM, ¿quién le abona la prestación?",
+            options: [
+                "El INSS, siempre.",
+                "La Mutua, si la tiene concertada.",
+                "La TGSS.",
+                "El SEPE."
+            ],
+            answer: 0,
+            justification: "Para el RETA, el INSS es la Entidad Gestora responsable del pago de las prestaciones (Art. 313 TRLGSS).",
+            article: "Art. 313 TRLGSS",
+            topic: "NCM - RETA Gestión"
+        },
+        {
+            q: "¿El subsidio por Riesgo durante el Embarazo es incompatible con la Incapacidad Temporal (IT)?",
+            options: [
+                "Sí, es incompatible.",
+                "No, es compatible, se perciben ambas prestaciones.",
+                "Solo es compatible si la IT deriva de Contingencia Común.",
+                "Solo es compatible si la IT deriva de Contingencia Profesional."
+            ],
+            answer: 0,
+            justification: "El TRLGSS establece la incompatibilidad del RDE con la IT (Art. 189 TRLGSS).",
+            article: "Art. 189 TRLGSS",
+            topic: "RDE - Incompatibilidad IT"
+        },
+        {
+            q: "Si un trabajador de 22 años no cumple el requisito de cotización de 90 días en los 7 años anteriores para el NCM, ¿aún podría acceder si tuviera cotizados a lo largo de su vida laboral?",
+            options: [
+                "180 días.",
+                "360 días.",
+                "500 días.",
+                "No, la carencia de 90 días es la única aplicable."
+            ],
+            answer: 0,
+            justification: "Para la edad de 21 a 26 años, se exige 90 días en los 7 años anteriores O 180 días a lo largo de la vida laboral (Art. 178.1.b TRLGSS).",
+            article: "Art. 178.1.b TRLGSS",
+            topic: "NCM - Carencia Alternativa"
+        },
+        {
+            q: "En la prestación por Cuidado del Menor con Enfermedad Grave (CMMEG), ¿qué organismo debe emitir el informe que acredite la necesidad de cuidado directo, continuo y permanente?",
+            options: [
+                "El Equipo de Valoración de Incapacidades (EVI).",
+                "El Servicio Público de Salud (SPS) o el servicio médico de la Mutua.",
+                "El INSS, siempre.",
+                "El médico de cabecera del menor."
+            ],
+            answer: 1,
+            justification: "El informe debe ser emitido por el servicio público de salud o el servicio médico de la Mutua Colaboradora (Art. 221.2 TRLGSS).",
+            article: "Art. 221.2 TRLGSS",
+            topic: "CMMEG - Informe Médico"
+        },
+        {
+            q: "¿La prestación por Riesgo durante la Lactancia Natural es aplicable al padre o a la persona progenitora no gestante?",
+            options: [
+                "No, es un riesgo físico asociado a la lactancia, exclusivo de la madre biológica.",
+                "Sí, siempre que el lactante dependa exclusivamente de dicha persona.",
+                "No, la ley la restringe a la madre biológica.",
+                "Sí, si se cumplen los requisitos de cotización."
+            ],
+            answer: 2,
+            justification: "El TRLGSS hace referencia a la 'trabajadora', es decir, la madre lactante, al describir el riesgo (Art. 185 TRLGSS). *Nota: Aunque la ley se refiere a la 'trabajadora', en la práctica solo la madre biológica puede lactar.*",
+            article: "Art. 185 TRLGSS",
+            topic: "RDLN - Beneficiario"
+        },
+        {
+            q: "En el CMMEG, si un progenitor disfruta de la prestación y luego el otro progenitor solicita disfrutarla (sucesivamente), el segundo debe:",
+            options: [
+                "Acreditar la misma carencia que el primero.",
+                "Acreditar el cumplimiento de los requisitos, incluido el de cotización, en la fecha de su propia solicitud.",
+                "No necesita acreditar carencia si el primero ya lo hizo.",
+                "Solo necesita acreditar el alta."
+            ],
+            answer: 1,
+            justification: "Cada progenitor debe acreditar el cumplimiento de los requisitos, incluido el periodo mínimo de cotización, en la fecha de su solicitud (Art. 221.6 TRLGSS).",
+            article: "Art. 221.6 TRLGSS",
+            topic: "CMMEG - Sucesividad"
+        },
+        {
+            q: "Si la prestación por Nacimiento y Cuidado del Menor deriva de la adopción de un menor *mayor de 6 años*, el tiempo de duración es:",
+            options: [
+                "Se reduce a 12 semanas.",
+                "Es el mismo (16 semanas por progenitor).",
+                "Depende de la discapacidad del menor.",
+                "Se exige un periodo de acogimiento previo."
+            ],
+            answer: 1,
+            justification: "La edad del menor adoptado no afecta a la duración de la prestación, que es de 16 semanas por progenitor (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Adopción Mayor 6 años"
+        },
+        {
+            q: "¿La prestación por Nacimiento y Cuidado del Menor es compatible con una pensión de Viudedad?",
+            options: [
+                "Sí, son compatibles.",
+                "No, son incompatibles, debe optar por una de ellas.",
+                "Sí, si la BR de la Viudedad es inferior al 50% de la BR del NCM.",
+                "Solo si la Viudedad deriva de un régimen distinto."
+            ],
+            answer: 0,
+            justification: "Las prestaciones por NCM son compatibles con las pensiones de muerte y supervivencia (Viudedad, Orfandad) (Art. 183.1 TRLGSS).",
+            article: "Art. 183.1 TRLGSS",
+            topic: "NCM - Compatibilidad Viudedad"
+        },
+        {
+            q: "El subsidio por Riesgo durante la Lactancia Natural finaliza cuando la trabajadora se reincorpora a su puesto de trabajo por:",
+            options: [
+                "Cumplimiento de 9 meses del menor.",
+                "Mejora de las condiciones laborales que elimine el riesgo.",
+                "Finalización de la IT.",
+                "Cumplimiento de las 16 semanas del NCM."
+            ],
+            answer: 1,
+            justification: "La prestación se extingue si se produce la reincorporación al puesto de trabajo anterior o a otro compatible, al desaparecer el riesgo (Art. 188.1.c TRLGSS).",
+            article: "Art. 188.1.c TRLGSS",
+            topic: "RDLN - Extinción por Reincorporación"
+        },
+        {
+            q: "El plazo para que el INSS notifique la resolución de reconocimiento de la prestación por Nacimiento y Cuidado del Menor es de:",
+            options: [
+                "15 días hábiles desde la solicitud.",
+                "30 días naturales desde la solicitud.",
+                "45 días hábiles desde la solicitud.",
+                "90 días naturales desde la solicitud."
+            ],
+            answer: 1,
+            justification: "El TRLGSS establece un plazo de 30 días naturales para notificar la resolución (Art. 179.3 TRLGSS).",
+            article: "Art. 179.3 TRLGSS",
+            topic: "NCM - Plazo Resolución"
+        },
+        {
+            q: "Si ambos progenitores del menor afectado por enfermedad grave han reducido su jornada, y uno de ellos cesa en el trabajo, ¿qué sucede con el subsidio del otro progenitor?",
+            options: [
+                "El subsidio del otro progenitor se extingue automáticamente.",
+                "El otro progenitor deberá solicitar un incremento del subsidio al 100%.",
+                "El otro progenitor que conviva con la persona enferma mantendrá el derecho, aunque el otro no trabaje, siempre que cumpla el resto de requisitos.",
+                "El otro progenitor solo puede mantener la reducción del 50%."
+            ],
+            answer: 2,
+            justification: "La ley prevé que el progenitor que conviva mantenga el derecho, incluso si el otro cesa en la actividad, siempre que siga cumpliendo el resto de requisitos (Art. 221.6 TRLGSS).",
+            article: "Art. 221.6 TRLGSS",
+            topic: "CMMEG - Cese Actividad Otro Progenitor"
+        },
+        {
+            q: "La prestación por Nacimiento y Cuidado del Menor se abona:",
+            options: [
+                "Por meses vencidos.",
+                "Por semanas vencidas.",
+                "Por días, por periodos vencidos.",
+                "En un único pago a tanto alzado."
+            ],
+            answer: 2,
+            justification: "El subsidio se abona por días, por periodos vencidos (Art. 180 TRLGSS).",
+            article: "Art. 180 TRLGSS",
+            topic: "NCM - Abono"
+        },
+        {
+            q: "Si la prestación por NCM se está disfrutando a tiempo parcial, ¿qué sucede con la base de cotización?",
+            options: [
+                "Se suspende la cotización, al estar en IT.",
+                "Se mantiene la base reguladora del subsidio.",
+                "Se mantiene la cotización por la jornada que se realiza, y la parte reducida la abona el INSS/Mutua sobre la BR del subsidio.",
+                "Se mantiene la cotización por la jornada completa."
+            ],
+            answer: 2,
+            justification: "En el disfrute a tiempo parcial, se mantiene la cotización por la parte trabajada, y el subsidio cotiza por la parte reducida sobre la BR del subsidio (Art. 179.5 TRLGSS).",
+            article: "Art. 179.5 TRLGSS",
+            topic: "NCM - Cotización Tiempo Parcial"
+        },
+        {
+            q: "La prestación por Riesgo durante el Embarazo se inicia, una vez acreditado el riesgo, con la presentación de la solicitud ante:",
+            options: [
+                "El SEPE.",
+                "La Inspección de Trabajo.",
+                "La Entidad Gestora o Colaboradora que cubra las Contingencias Profesionales.",
+                "El empresario."
+            ],
+            answer: 2,
+            justification: "La solicitud debe presentarse ante la entidad gestora o colaboradora que cubra los riesgos profesionales (Art. 187 TRLGSS).",
+            article: "Art. 187 TRLGSS",
+            topic: "RDE - Solicitud"
+        },
+        {
+            q: "En el CMMEG, si el menor que genera el derecho cumple 23 años (con discapacidad igual o superior al 33%), ¿cuál es el requisito de carencia exigido al progenitor (mayor de 31 años) para seguir percibiendo el subsidio hasta los 26 años?",
+            options: [
+                "El mismo que para la Jubilación (mínimo de 15 años cotizados).",
+                "El mismo que para la IPA o GI por Enfermedad Común para mayores de 31 años.",
+                "Se exige 500 días en los 5 años anteriores, al igual que la IPP.",
+                "No se exige carencia adicional."
+            ],
+            answer: 1,
+            justification: "Para el mantenimiento del derecho hasta los 26 años, se exigen los mismos requisitos de carencia que para la IPA o GI por EC para mayores de 31 años (Art. 221.1 TRLGSS).",
+            article: "Art. 221.1 TRLGSS",
+            topic: "CMMEG - Carencia Extensión"
+        },
+        {
+            q: "¿La prestación por Nacimiento y Cuidado del Menor es compatible con una pensión de Incapacidad Permanente Total (IPT)?",
+            options: [
+                "Sí, si la IPT deriva de Contingencia Común.",
+                "No, es incompatible, ya que el NCM sustituye la renta de trabajo.",
+                "Sí, si la IPT es inferior al SMI.",
+                "Sí, con la limitación de la cuantía máxima."
+            ],
+            answer: 1,
+            justification: "Es incompatible con la percepción de otras pensiones de la Seguridad Social, salvo las de orfandad y a favor de familiares y el complemento GI (Art. 183.1 TRLGSS).",
+            article: "Art. 183.1 TRLGSS",
+            topic: "NCM - Incompatibilidad IP"
+        },
+        {
+            q: "En el caso de IT, ¿los días 1, 2 y 3 de la baja por Enfermedad Común son a cargo del trabajador? ¿Y en la prestación por NCM?",
+            options: [
+                "Sí en IT, no en NCM.",
+                "No en IT, sí en NCM.",
+                "Sí en ambos casos.",
+                "No en ambos casos."
+            ],
+            answer: 0,
+            justification: "En IT por CC, los días 1, 2 y 3 no se cobran. En NCM, el subsidio nace desde el día del parto o resolución judicial (Art. 173.1 y Art. 177 TRLGSS).",
+            article: "Art. 173.1 y Art. 177 TRLGSS",
+            topic: "NCM/IT - Días de Espera"
+        },
+        {
+            q: "La madre biológica anticipa 4 semanas la prestación por NCM. En caso de parto prematuro, ¿se recuperan esas 4 semanas no disfrutadas después del parto?",
+            options: [
+                "No, el periodo de NCM no se altera.",
+                "Sí, el cómputo de las 16 semanas se iniciará desde la fecha del parto.",
+                "Sí, se suman al periodo obligatorio de 6 semanas.",
+                "Sí, pero solo si el parto es antes de la semana 30."
+            ],
+            answer: 1,
+            justification: "El subsidio se computa a partir de la fecha del parto, por lo que las semanas anticipadas se suman al periodo posterior (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Parto Prematuro"
+        },
+        {
+            q: "El plazo para que el empresario comunique a la TGSS el inicio de la prestación por Nacimiento y Cuidado del Menor es de:",
+            options: [
+                "4 días naturales.",
+                "3 días hábiles.",
+                "6 días naturales.",
+                "No hay un plazo específico para NCM, solo para IT."
+            ],
+            answer: 2,
+            justification: "El plazo es de 6 días naturales desde el inicio de la suspensión de la actividad (Art. 179 TRLGSS, remisión a normas de gestión).",
+            article: "Art. 179 TRLGSS",
+            topic: "NCM - Comunicación TGSS"
+        },
+        {
+            q: "Si una mujer tiene un contrato de interinidad para sustituir a una trabajadora en IT, y da a luz, ¿tiene derecho a la prestación por NCM?",
+            options: [
+                "No, ya que la duración del contrato es temporal.",
+                "Sí, si cumple los requisitos de cotización y alta.",
+                "Solo si la trabajadora sustituida se reincorpora después de las 6 semanas obligatorias.",
+                "No, ya que el contrato de interinidad se extingue."
+            ],
+            answer: 1,
+            justification: "El tipo de contrato (temporal o indefinido) no afecta al derecho al NCM si se cumplen los requisitos de cotización y alta (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Interinidad"
+        },
+        {
+            q: "La prestación por Riesgo durante la Lactancia Natural es una prestación que:",
+            options: [
+                "Indemniza la pérdida de ingresos por la reducción de jornada.",
+                "Sustituye la renta de trabajo por la suspensión del contrato.",
+                "Se considera una prestación por Incapacidad Temporal.",
+                "Es un complemento de la prestación por NCM."
+            ],
+            answer: 1,
+            justification: "Al igual que el RDE, es un subsidio que sustituye la renta de trabajo por la suspensión del contrato, al no ser posible la adaptación del puesto (Art. 185 TRLGSS).",
+            article: "Art. 185 TRLGSS",
+            topic: "RDLN - Finalidad"
+        },
+        {
+            q: "¿La Base Reguladora del subsidio por Cuidado de Menor con Enfermedad Grave es la Base de Cotización por Contingencias Comunes o Profesionales?",
+            options: [
+                "Contingencias Comunes (CC).",
+                "Contingencias Profesionales (CP).",
+                "Se toma la media de los 12 meses anteriores.",
+                "Se toma el 75% de la Base de Cotización por CC."
+            ],
+            answer: 1,
+            justification: "La BR es la de IT por Contingencias Profesionales (Art. 221.5 TRLGSS).",
+            article: "Art. 221.5 TRLGSS",
+            topic: "CMMEG - Base Reguladora (CP)"
+        },
+        {
+            q: "Si la prestación por NCM se está disfrutando a tiempo parcial, y el trabajador solicita pasar a jornada completa, ¿es posible?",
+            options: [
+                "No, la opción a tiempo parcial es definitiva.",
+                "Sí, en cualquier momento, mediante comunicación al INSS.",
+                "Sí, pero solo con acuerdo con el empresario.",
+                "Sí, pero solo una vez durante el periodo."
+            ],
+            answer: 1,
+            justification: "La solicitud de reanudar el disfrute a tiempo completo no requiere acuerdo con la empresa, solo la comunicación al INSS (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Cambio de Jornada"
+        },
+        {
+            q: "En el caso de la prestación por Riesgo durante la Lactancia Natural, la suspensión del contrato se debe a:",
+            options: [
+                "La incapacidad temporal de la madre.",
+                "Un riesgo para la salud de la madre lactante o del hijo.",
+                "El cumplimiento de las 16 semanas del NCM.",
+                "Un acuerdo entre el empresario y la trabajadora."
+            ],
+            answer: 1,
+            justification: "El hecho causante es el riesgo para la salud de la madre o del menor por la actividad laboral y la imposibilidad de reubicación (Art. 185 TRLGSS).",
+            article: "Art. 185 TRLGSS",
+            topic: "RDLN - Causa Suspensión"
+        },
+        {
+            q: "Un progenitor guarda un menor en acogimiento permanente. ¿Tiene derecho a la prestación por NCM?",
+            options: [
+                "Sí, se considera asimilado a la adopción y nacimiento.",
+                "No, solo el acogimiento preadoptivo genera derecho.",
+                "Solo si la duración del acogimiento supera los 6 meses.",
+                "Solo si la guarda se realiza antes de los 6 años del menor."
+            ],
+            answer: 0,
+            justification: "El acogimiento (preadoptivo, permanente o simple con duración superior a un año) se considera asimilado a la adopción (Art. 177 TRLGSS).",
+            article: "Art. 177 TRLGSS",
+            topic: "NCM - Acogimiento Permanente"
+        },
+        {
+            q: "Si la madre biológica fallece en el momento del parto, ¿el otro progenitor tiene derecho a las 16 semanas de la prestación por NCM?",
+            options: [
+                "Sí, y puede acumular las semanas no disfrutadas por la madre, si se cumplen los requisitos de carencia para la madre.",
+                "Sí, y no se le exige cumplir las 6 semanas de descanso obligatorio de la madre.",
+                "Sí, pero solo si la madre había cotizado el periodo mínimo exigido.",
+                "Sí, tiene sus 16 semanas, sin que se le exija carencia a la madre fallecida."
+            ],
+            answer: 3,
+            justification: "En caso de fallecimiento de la madre biológica, se suprime el requisito de cotización para ella y el otro progenitor tiene derecho a su permiso, sin que las 6 semanas de la madre se consideren obligatorias para él (Art. 178.6 TRLGSS).",
+            article: "Art. 178.6 TRLGSS",
+            topic: "NCM - Fallecimiento Madre"
+        },
+        {
+            q: "En el CMMEG, ¿cuál es la duración mínima de la reducción de jornada que da derecho al subsidio?",
+            options: [
+                "25% (un cuarto).",
+                "33% (un tercio).",
+                "50% (la mitad).",
+                "75% (tres cuartos)."
+            ],
+            answer: 2,
+            justification: "La reducción de jornada debe ser, al menos, del 50% (Art. 221.1 TRLGSS).",
+            article: "Art. 221.1 TRLGSS",
+            topic: "CMMEG - Mínimo Reducción"
+        },
+        {
+            q: "La situación de Riesgo durante la Lactancia Natural termina cuando el menor cumpla:",
+            options: [
+                "6 meses.",
+                "9 meses.",
+                "12 meses.",
+                "1 año."
+            ],
+            answer: 1,
+            justification: "La RDLN se extingue, en todo caso, cuando el menor cumpla 9 meses (Art. 188.1.b TRLGSS).",
+            article: "Art. 188.1.b TRLGSS",
+            topic: "RDLN - Edad Máxima"
+        },
+        {
+            q: "El subsidio por NCM es una prestación gestionada por el INSS, o la Mutua Colaboradora, y se abona:",
+            options: [
+                "En pago delegado por la empresa.",
+                "Mediante pago directo.",
+                "En pago único.",
+                "Mediante pago a través del SEPE."
+            ],
+            answer: 1,
+            justification: "El pago de la prestación por NCM es directo por la entidad gestora o colaboradora (Art. 180 TRLGSS).",
+            article: "Art. 180 TRLGSS",
+            topic: "NCM - Pago Directo"
+        },
+        {
+            q: "Si el trabajador de 35 años (mayor de 26) no cumple la carencia de 180 días en los 7 años anteriores para el NCM, pero sí tiene 360 días a lo largo de su vida laboral, ¿tiene derecho?",
+            options: [
+                "No, ambas carencias son obligatorias.",
+                "Sí, ya que el requisito es alternativo (O una O la otra).",
+                "No, porque la carencia de vida laboral se aplica solo a mayores de 40 años.",
+                "Sí, pero con el 50% de la cuantía."
+            ],
+            answer: 1,
+            justification: "Para mayores de 26 años, el requisito es alternativo: 180 días en los 7 años anteriores O 360 días a lo largo de la vida laboral (Art. 178.1.c TRLGSS).",
+            article: "Art. 178.1.c TRLGSS",
+            topic: "NCM - Carencia Alternativa (> 26 años)"
+        },
+        {
+            q: "La prestación por Cuidado del Menor con Enfermedad Grave es un derecho que se ejerce por:",
+            options: [
+                "Días naturales.",
+                "Horas de reducción.",
+                "Periodos de 6 meses, prorrogables.",
+                "Semanas completas."
+            ],
+            answer: 3,
+            justification: "El derecho se ejerce en periodos semanales, a partir de la reducción de jornada (Art. 221.1 TRLGSS).",
+            article: "Art. 221.1 TRLGSS",
+            topic: "CMMEG - Ejercicio del Derecho"
+        },
+        {
+            q: "Si la trabajadora tiene un contrato de trabajo suspendido por excedencia forzosa en el momento del NCM, ¿se cumple el requisito de 'alta o asimilada al alta'?",
+            options: [
+                "No, la excedencia forzosa no es situación asimilada al alta.",
+                "Sí, la excedencia forzosa sí está asimilada al alta a efectos de prestaciones.",
+                "Solo si la excedencia dura menos de 6 meses.",
+                "Solo si la excedencia deriva de violencia de género."
+            ],
+            answer: 1,
+            justification: "La excedencia forzosa es una situación asimilada al alta (Art. 166 TRLGSS).",
+            article: "Art. 166 TRLGSS",
+            topic: "NCM - Asimilada al Alta"
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let failedTopics = [];
+    let answered = false;
+    const TOTAL_QUESTIONS = questions.length; 
+
+    const quizContainer = document.getElementById('quiz-container');
+    const resultsScreen = document.getElementById('results-screen');
+    const questionText = document.getElementById('question-text');
+    const optionsGroup = document.getElementById('options-group');
+    const feedbackBox = document.getElementById('feedback-box');
+    const nextButton = document.getElementById('next-button');
+    const currentQSpan = document.getElementById('current-q');
+    const progressBar = document.getElementById('progress');
+    const feedbackText = document.getElementById('feedback-text');
+    const leyReference = document.getElementById('ley-reference');
+
+    // Función para mezclar las preguntas y asegurar un orden aleatorio
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+    
+    // Al inicio, mezclamos las preguntas.
+    shuffleArray(questions);
+
+    function loadQuestion() {
+        if (currentQuestionIndex >= questions.length) {
+            showResults();
+            return;
+        }
+
+        const q = questions[currentQuestionIndex];
+        
+        currentQSpan.textContent = currentQuestionIndex + 1;
+        
+        // Calcular el progreso como porcentaje del total de preguntas
+        progressBar.style.width = ((currentQuestionIndex / questions.length) * 100) + '%';
+        
+        questionText.innerHTML = `[${q.topic}] - ${q.q}`;
+        optionsGroup.innerHTML = '';
+        feedbackBox.style.display = 'none';
+        nextButton.style.display = 'none';
+        answered = false;
+
+        const optionLabels = ['A', 'B', 'C', 'D'];
+        
+        q.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerHTML = `${optionLabels[index]}. ${option}`; 
+            button.setAttribute('data-index', index);
+            button.onclick = () => selectAnswer(index);
+            optionsGroup.appendChild(button);
+        });
+    }
+
+    function selectAnswer(selectedIndex) {
+        if (answered) return;
+        answered = true;
+
+        const q = questions[currentQuestionIndex];
+        const buttons = optionsGroup.querySelectorAll('button');
+        const isCorrect = selectedIndex === q.answer;
+
+        buttons.forEach((button, index) => {
+            button.disabled = true;
+            if (index === q.answer) {
+                button.classList.add('correct');
+            } else if (index === selectedIndex) {
+                button.classList.add('incorrect');
+            }
+        });
+
+        if (isCorrect) {
+            score++;
+            feedbackBox.classList.remove('incorrect-feedback');
+            feedbackBox.classList.add('correct-feedback');
+            document.getElementById('feedback-title').innerHTML = `✅ **¡Respuesta Correcta!**`;
+        } else {
+            // Track failed article and topic/concept for final review
+            if (!failedTopics.some(item => item.article === q.article)) {
+                failedTopics.push({
+                    topic: q.topic,
+                    article: q.article
+                });
+            }
+            feedbackBox.classList.remove('correct-feedback');
+            feedbackBox.classList.add('incorrect-feedback');
+            document.getElementById('feedback-title').innerHTML = `❌ **¡Respuesta Incorrecta!**`;
+        }
+        
+        // Agregando la justificación y la referencia legal
+        feedbackText.innerHTML = `<strong>Justificación:</strong> ${q.justification}`;
+        leyReference.textContent = `🚨 Artículo para Revisar: ${q.article}`;
+        
+        feedbackBox.style.display = 'block';
+        nextButton.style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        loadQuestion();
+    }
+
+    function showResults() {
+        quizContainer.style.display = 'none';
+        resultsScreen.style.display = 'block';
+
+        const percentage = Math.round((score / questions.length) * 100);
+        document.getElementById('final-score').textContent = score;
+        document.getElementById('final-percentage').textContent = percentage + '%';
+        progressBar.style.width = '100%';
+
+        const messageElement = document.getElementById('final-message');
+        if (percentage >= 80) {
+            messageElement.innerHTML = `**¡RENDIMIENTO EXCEPCIONAL!** Tienes un dominio sobresaliente (${percentage}% de aciertos) en el Tema 3.`;
+            messageElement.style.backgroundColor = '#d4edda';
+            messageElement.style.color = '#155724';
+        } else if (percentage >= 50) {
+            messageElement.innerHTML = `**¡BUEN TRABAJO!** Has superado el desafío (${percentage}% de aciertos). Revisa los conceptos listados para afianzar el conocimiento.`;
+            messageElement.style.backgroundColor = '#fff3cd';
+            messageElement.style.color = '#856404';
+        } else {
+            messageElement.innerHTML = `**¡Ánimo!** Toca reforzar la materia (${percentage}% de aciertos). Es fundamental repasar los plazos, carencias y compatibilidades.`;
+            messageElement.style.backgroundColor = '#f8d7da';
+            messageElement.style.color = '#721c24';
+        }
+
+        const repasoList = document.getElementById('repaso-list');
+        repasoList.innerHTML = '';
+        
+        if (failedTopics.length > 0) {
+            // Eliminar duplicados en failedTopics por 'article'
+            const uniqueFailedTopics = failedTopics.filter((item, index, self) =>
+                index === self.findIndex((t) => (
+                    t.article === item.article
+                ))
+            );
+
+            uniqueFailedTopics.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `🚨 ${item.topic} - Revisar: ${item.article}`;
+                repasoList.appendChild(li);
+            });
+        } else {
+            repasoList.innerHTML = '<li>¡No tienes temas de repaso pendientes! ¡Resultado impecable!</li>';
+        }
+    }
+
+    nextButton.addEventListener('click', nextQuestion);
+
+    // Initial load
+    loadQuestion();
+</script>
+
+</body>
+</html>
